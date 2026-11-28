@@ -226,8 +226,19 @@ def valid_parentheses():
             olist.append(1)
         if x == ")":
             olist.append(-1)
-    print(olist)
+    i = 0
+    x = 0
+    while i < len(olist):
+        x = x + int(olist[i])
+        i = i + 1
+    if x == 0:
+        print(True)
+    else:
+        print(False)
 
-    print(check)
+def bei():
+    word = list(input(""))
+    print(word[0])
+
 
 valid_parentheses()
