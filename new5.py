@@ -1,14 +1,13 @@
 grid = []
 
-displaygrid = [
-    [],
-    [],
-    [],
-]
+displaygrid = []
+
+curlist = []
+
+inbound = None
 
 
 def creategrid():
-
     rows = int(input("How many rows: "))
     cells = int(input("How many cells: "))
     emptygrid = grid.copy()
@@ -19,25 +18,50 @@ def creategrid():
     while rows > 0:
         grid.append(emptygrid)
         rows = rows - 1
-    print(grid)
-
-
-def life():
-    n = 0
-    for x in grid:
-        for i in x:
-            curlist = displaygrid[n]
-            if i == 1:
-                curlist.append("#")
-            if i == 0:
-                curlist.append(".")
-        n = n + 1
-    showgrid()
 
 
 def showgrid():
     for x in displaygrid:
-        print(x[0] + x[1] + x[2])
+        dispip = ""
+        for i in x:
+            dispip = dispip + i
+        print(dispip)
 
 
-creategrid()
+def inbounds(rpos, cpos):
+    try:
+        print(grid[rpos][cpos])
+        return True
+
+    except IndexError:
+        print("Not valid")
+        return False
+
+
+def checkneighbour():
+    rpos = int(input("row: ")) - 1
+    cpos = int(input("column: ")) - 1
+
+    if inbounds(rpos, cpos):
+        print("YES")
+    else:
+        print("NO")
+
+
+def life():
+    creategrid()
+    checkneighbour()
+
+    for x in grid:
+        templist = []
+        for i in x:
+            if i == 1:
+                templist.append("#")
+            if i == 0:
+                templist.append(".")
+
+        displaygrid.append(templist)
+    showgrid()
+
+
+life()
